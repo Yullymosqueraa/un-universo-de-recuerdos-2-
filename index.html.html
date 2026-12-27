@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un Universo de Recuerdos</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#050505;
+  color:#eee;
+  font:13px Consolas,monospace;
+  display:grid;
+  place-items:center;
+  padding:12px;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(#0008,#0008),
+    url("image.png") center/cover no-repeat;
+  z-index:-1;
+}
+
+.hidden{display:none!important}
+
+.panel{
+  width:min(88%,300px);
+  padding:15px;
+  background:rgba(5,5,5,.68);
+  border:1px solid #999;
+  border-radius:6px;
+  text-align:center;
+  box-shadow:0 0 18px #a00000;
+}
+
+h1{
+  margin:0 0 8px;
+  color:#fff;
+  font-size:clamp(22px,7vw,31px);
+  line-height:1.05;
+  text-shadow:0 0 12px #e00000;
+}
+
+h2{
+  margin:8px 0 12px;
+  color:#e00000;
+  font-size:17px;
+}
+
+p{
+  margin:7px 0;
+  font-size:12px;
+  line-height:1.35;
+}
+
+input,button{
+  width:100%;
+  min-height:32px;
+  margin:4px 0;
+  padding:7px 8px;
+  background:#080808;
+  color:#eee;
+  border:1px solid #777;
+  border-radius:4px;
+  font:inherit;
+  font-size:12px;
+}
+
+button{
+  border-color:#d00000;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#450000;
+  box-shadow:0 0 8px #d00000;
+}
+
+.error{
+  min-height:17px;
+  color:#ff4444;
+}
+
+#carga{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:
+    linear-gradient(#0004,#0005),
+    url("image.png") center/cover no-repeat;
+  z-index:5;
+}
+
+#titulo{
+  width:94%;
+  color:#fff;
+  font-size:clamp(24px,8vw,44px);
+  font-weight:bold;
+  text-shadow:0 0 14px #e00000;
+}
+
+.cursor{
+  display:inline-block;
+  width:6px;
+  height:23px;
+  background:#d00000;
+  animation:parpadeo .7s infinite;
+}
+
+@keyframes parpadeo{
+  50%{opacity:0}
+}
+
+.escritorio{
+  width:100%;
+  min-height:100vh;
+  padding:20px;
+}
+
+.escritorio h1{
+  color:#e00000;
+  font-size:22px;
+}
+
+.iconos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:25px;
+}
+
+.icono{
+  padding:15px 6px;
+  background:#050505b8;
+  border:1px solid #888;
+  text-align:center;
+}
+
+.icono:hover{
+  border-color:#e00000;
+  box-shadow:0 0 10px #a00000;
+}
+</style>
+</head>
+
+<body>
+
+<section id="carga">
+  <div>
+    <div id="titulo"></div>
+    <span class="cursor"></span>
+    <p>INICIANDO SISTEMA...</p>
+  </div>
+</section>
+
+<main id="app" class="panel hidden">
+
+  <section id="acceso">
+    <h1>R17</h1>
+    <p>ACCESO RESTRINGIDO</p>
+
+    <div id="registro">
+      <h2>CREAR PERFIL</h2>
+
+      <input id="usuario" placeholder="Usuario">
+      <input id="clave" type="password" placeholder="Contraseña">
+
+      <button onclick="crearPerfil()">CREAR PERFIL</button>
+
+      <p>¿Ya tienes perfil?</p>
+      <button onclick="mostrarLogin()">INICIAR SESIÓN</button>
+    </div>
+
+    <div id="login" class="hidden">
+      <h2>INICIAR SESIÓN</h2>
+
+      <input id="loginUsuario" placeholder="Usuario">
+      <input id="loginClave" type="password" placeholder="Contraseña">
+
+      <button onclick="iniciarSesion()">ACCEDER</button>
+      <button onclick="mostrarRegistro()">VOLVER</button>
+    </div>
+
+    <p id="mensaje" class="error"></p>
+  </section>
+
+  <section id="escritorio" class="hidden escritorio">
+    <h1>▰ CENTRAL DE COMANDO</h1>
+    <p>ESTADO: CONECTADO | NIVEL: RESTRINGIDO</p>
+
+    <div class="iconos">
+      <div class="icono">▣<br>CONSOLA</div>
+      <div class="icono">◉<br>DARKCHAT</div>
+      <div class="icono">▤<br>ARCHIVOS</div>
+      <div class="icono">⌁<br>RUTA DE EVIDENCIA</div>
+      <div class="icono">◆<br>GARAJE</div>
+      <div class="icono">⚠<br>ESCRITO.EXE</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const texto="UNIVERSO DE RECUERDOS";
+let posicion=0;
+
+function escribirTitulo(){
+  document.getElementById("titulo").textContent=
+    texto.slice(0,posicion);
+  posicion++;
+
+  if(posicion<=texto.length){
+    setTimeout(escribirTitulo,90);
+  }else{
+    setTimeout(()=>{
+      document.getElementById("carga").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+    },900);
+  }
+}
+
+escribirTitulo();
+
+function mostrarLogin(){
+  document.getElementById("registro").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("mensaje").textContent="";
+}
+
+function mostrarRegistro(){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("registro").classList.remove("hidden");
+  document.getElementById("mensaje").textContent="";
+}
+
+function crearPerfil(){
+  const usuario=document.getElementById("usuario").value.trim();
+  const clave=document.getElementById("clave").value;
+
+  if(!usuario||!clave){
+    document.getElementById("mensaje").textContent=
+      "Completa usuario y contraseña.";
+    return;
+  }
+
+  localStorage.setItem("perfil",JSON.stringify({
+    usuario:usuario,
+    clave:clave
+  }));
+
+  alert("Perfil creado. Ahora inicia sesión.");
+  mostrarLogin();
+}
+
+function iniciarSesion(){
+  const perfil=JSON.parse(
+    localStorage.getItem("perfil")||"null"
+  );
+
+  const usuario=document.getElementById("loginUsuario").value.trim();
+  const clave=document.getElementById("loginClave").value;
+
+  if(
+    perfil &&
+    usuario===perfil.usuario &&
+    clave===perfil.clave
+  ){
+    document.getElementById("acceso").classList.add("hidden");
+    document.getElementById("escritorio").classList.remove("hidden");
+  }else{
+    document.getElementById("mensaje").textContent=
+      "Usuario o contraseña incorrectos.";
+  }
+}
+</script>
+
+</body>
+</html>
